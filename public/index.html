@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PocketAgent — 你的專屬 AI 保險助理</title>
+    <meta name="description" content="PocketAgent 為中銀保誠保險顧問打造的 AI 助理。即時 MPF 配置報告、競爭情報、派息基金分析，一個 Telegram 訊息搞定。">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧠</text></svg>">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: { 50: '#f0f9ff', 100: '#e0f2fe', 500: '#0ea5e9', 600: '#0284c7', 700: '#0369a1', 800: '#075985', 900: '#0c4a6e' },
+                        accent: { 500: '#8b5cf6', 600: '#7c3aed' },
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700&display=swap');
+        body { font-family: 'Noto Sans TC', 'Inter', system-ui, sans-serif; }
+        .gradient-bg { background: linear-gradient(135deg, #0c4a6e 0%, #1e3a5f 50%, #2d1b69 100%); }
+        .card-hover { transition: transform 0.2s, box-shadow 0.2s; }
+        .card-hover:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.12); }
+        .fade-in { animation: fadeIn 0.6s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body class="bg-white text-gray-900">
+
+    <!-- ═══ Hero ═══ -->
+    <section class="gradient-bg text-white">
+        <div class="max-w-6xl mx-auto px-6 py-20 md:py-28">
+            <div class="max-w-3xl">
+                <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur rounded-full px-4 py-1.5 text-sm mb-6">
+                    <span>🧠</span>
+                    <span>專為中銀保誠顧問打造</span>
+                </div>
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6">
+                    你的專屬 AI<br>
+                    <span class="text-sky-300">保險助理</span>
+                </h1>
+                <p class="text-lg md:text-xl text-sky-100 mb-8 max-w-2xl">
+                    一個 Telegram 訊息，即時獲得 MPF 配置報告、競爭情報分析、派息基金建議。
+                    讓 AI 處理數據，你專注服務客戶。
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="#pricing" class="inline-flex items-center justify-center px-8 py-3.5 bg-sky-500 hover:bg-sky-400 text-white font-semibold rounded-xl transition-colors text-lg">
+                        立即訂閱 →
+                    </a>
+                    <a href="#features" class="inline-flex items-center justify-center px-8 py-3.5 bg-white/10 hover:bg-white/20 backdrop-blur text-white font-semibold rounded-xl transition-colors text-lg">
+                        了解功能
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ Problem ═══ -->
+    <section class="py-16 md:py-20 bg-gray-50">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <h2 class="text-3xl font-bold mb-4">你是否遇過這些情況？</h2>
+            </div>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="bg-white rounded-2xl p-6 shadow-sm">
+                    <div class="text-3xl mb-4">📊</div>
+                    <h3 class="font-semibold text-lg mb-2">客戶問 MPF 點配，你要翻幾十頁 factsheet</h3>
+                    <p class="text-gray-600">每次見客都花大量時間準備數據，但客戶只想要一個簡單的答案。</p>
+                </div>
+                <div class="bg-white rounded-2xl p-6 shadow-sm">
+                    <div class="text-3xl mb-4">⚔️</div>
+                    <h3 class="font-semibold text-lg mb-2">客戶話「AIA 嗰隻好過你哋」，你無法即時反駁</h3>
+                    <p class="text-gray-600">競爭對手數據分散，要逐間公司查，錯過最佳回應時機。</p>
+                </div>
+                <div class="bg-white rounded-2xl p-6 shadow-sm">
+                    <div class="text-3xl mb-4">💰</div>
+                    <h3 class="font-semibold text-lg mb-2">派息基金咁多隻，唔知點配先啱客戶</h3>
+                    <p class="text-gray-600">16 隻派息基金，每隻風險回報不同，人手分析容易出錯。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ Solution ═══ -->
+    <section class="py-16 md:py-20">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <h2 class="text-3xl font-bold mb-4">PocketAgent 幫你搞定</h2>
+                <p class="text-gray-600 text-lg">在 Telegram 直接對話，AI 即時回應，就像有個 24/7 的研究助手。</p>
+            </div>
+
+            <!-- Demo conversation -->
+            <div class="max-w-lg mx-auto bg-gray-100 rounded-2xl p-6 mb-12">
+                <div class="space-y-3">
+                    <!-- User -->
+                    <div class="flex justify-end">
+                        <div class="bg-sky-500 text-white rounded-2xl rounded-br-md px-4 py-2.5 max-w-xs">
+                            <p class="text-sm">客戶 55 歲穩陣型，幫我配派息基金</p>
+                        </div>
+                    </div>
+                    <!-- Bot -->
+                    <div class="flex justify-start">
+                        <div class="bg-white rounded-2xl rounded-bl-md px-4 py-2.5 max-w-xs shadow-sm">
+                            <p class="text-sm font-medium text-sky-700 mb-1">🧠 Neo</p>
+                            <p class="text-sm">55 歲穩陣型客戶建議配置：<br><br>
+                            📌 <strong>派息池 65%</strong><br>
+                            • 環球債券 30%<br>
+                            • 亞洲收入 20%<br>
+                            • 穩定派息 15%<br><br>
+                            📌 <strong>增長池 35%</strong><br>
+                            • 均衡基金 20%<br>
+                            • 北美股票 15%<br><br>
+                            預期年化派息 4.2%，Sharpe 0.85。我出份 PDF 報告畀你？</p>
+                        </div>
+                    </div>
+                    <!-- User -->
+                    <div class="flex justify-end">
+                        <div class="bg-sky-500 text-white rounded-2xl rounded-br-md px-4 py-2.5 max-w-xs">
+                            <p class="text-sm">出報告，順便比較下 AIA 同類基金</p>
+                        </div>
+                    </div>
+                    <!-- Bot -->
+                    <div class="flex justify-start">
+                        <div class="bg-white rounded-2xl rounded-bl-md px-4 py-2.5 max-w-xs shadow-sm">
+                            <p class="text-sm font-medium text-sky-700 mb-1">🧠 Neo</p>
+                            <p class="text-sm">📄 PDF 報告已生成，3 秒後發送。<br><br>AIA 同類比較：佢哋嘅亞洲收入基金 5Y 回報 18.2%，我哋嘅係 22.7%，跑贏 4.5%。費用比率我哋低 0.12%。呢啲數據可以直接同客戶講 💪</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ Features ═══ -->
+    <section id="features" class="py-16 md:py-20 bg-gray-50">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <h2 class="text-3xl font-bold mb-4">三大核心功能</h2>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="bg-white rounded-2xl p-8 card-hover shadow-sm">
+                    <div class="w-14 h-14 bg-sky-100 rounded-xl flex items-center justify-center text-2xl mb-5">📋</div>
+                    <h3 class="text-xl font-bold mb-3">MPF 配置報告</h3>
+                    <p class="text-gray-600 mb-4">輸入客戶年齡和風險偏好，即時生成專業 PDF 報告。包含基金推薦、回報預測、風險分析。</p>
+                    <ul class="space-y-2 text-sm text-gray-500">
+                        <li class="flex items-center gap-2"><span class="text-green-500">✓</span> 17 隻基金全覆蓋</li>
+                        <li class="flex items-center gap-2"><span class="text-green-500">✓</span> 5 年歷史數據支撐</li>
+                        <li class="flex items-center gap-2"><span class="text-green-500">✓</span> PDF 一鍵分享給客戶</li>
+                    </ul>
+                </div>
+                <!-- Feature 2 -->
+                <div class="bg-white rounded-2xl p-8 card-hover shadow-sm">
+                    <div class="w-14 h-14 bg-purple-100 rounded-xl flex items-center justify-center text-2xl mb-5">⚔️</div>
+                    <h3 class="text-xl font-bold mb-3">競爭情報引擎</h3>
+                    <p class="text-gray-600 mb-4">即時比較中銀保誠 vs AIA、宏利、永明等。自動生成銷售論點，幫你贏得客戶信心。</p>
+                    <ul class="space-y-2 text-sm text-gray-500">
+                        <li class="flex items-center gap-2"><span class="text-green-500">✓</span> 跨公司基金比較</li>
+                        <li class="flex items-center gap-2"><span class="text-green-500">✓</span> 費用比率、回報、波幅</li>
+                        <li class="flex items-center gap-2"><span class="text-green-500">✓</span> 自動銷售話術建議</li>
+                    </ul>
+                </div>
+                <!-- Feature 3 -->
+                <div class="bg-white rounded-2xl p-8 card-hover shadow-sm">
+                    <div class="w-14 h-14 bg-emerald-100 rounded-xl flex items-center justify-center text-2xl mb-5">💰</div>
+                    <h3 class="text-xl font-bold mb-3">派息基金配置</h3>
+                    <p class="text-gray-600 mb-4">16 隻派息基金深度分析。雙池配置（派息+增長），自動計算保本策略和預期派息率。</p>
+                    <ul class="space-y-2 text-sm text-gray-500">
+                        <li class="flex items-center gap-2"><span class="text-green-500">✓</span> 個人化配置建議</li>
+                        <li class="flex items-center gap-2"><span class="text-green-500">✓</span> 保本紀律自動檢查</li>
+                        <li class="flex items-center gap-2"><span class="text-green-500">✓</span> 4 宏觀情景分析</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ How It Works ═══ -->
+    <section class="py-16 md:py-20">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <h2 class="text-3xl font-bold mb-4">三步開始使用</h2>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-sky-500 text-white rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4">1</div>
+                    <h3 class="font-semibold text-lg mb-2">訂閱服務</h3>
+                    <p class="text-gray-600">選擇計劃，完成付款。30 秒搞定。</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-sky-500 text-white rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4">2</div>
+                    <h3 class="font-semibold text-lg mb-2">連接 Telegram</h3>
+                    <p class="text-gray-600">收到專屬 Bot 連結，一鍵加入。</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-sky-500 text-white rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4">3</div>
+                    <h3 class="font-semibold text-lg mb-2">開始對話</h3>
+                    <p class="text-gray-600">直接問問題，AI 即時回應。就這麼簡單。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ Pricing ═══ -->
+    <section id="pricing" class="py-16 md:py-20 bg-gray-50">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <h2 class="text-3xl font-bold mb-4">簡單定價</h2>
+                <p class="text-gray-600 text-lg">一個計劃，全部功能。無隱藏費用。</p>
+            </div>
+            <div class="max-w-md mx-auto">
+                <div class="bg-white rounded-2xl p-8 shadow-lg border-2 border-sky-500 relative">
+                    <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-sky-500 text-white text-sm font-semibold px-4 py-1 rounded-full">
+                        最受歡迎
+                    </div>
+                    <div class="text-center mb-6">
+                        <h3 class="text-xl font-bold mb-2">PocketAgent Pro</h3>
+                        <div class="flex items-baseline justify-center gap-1">
+                            <span class="text-5xl font-bold">$299</span>
+                            <span class="text-gray-500">/月</span>
+                        </div>
+                        <p class="text-sm text-gray-500 mt-1">HKD · 隨時取消</p>
+                    </div>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center gap-3"><span class="text-green-500 text-lg">✓</span> 專屬 AI 助理（24/7 可用）</li>
+                        <li class="flex items-center gap-3"><span class="text-green-500 text-lg">✓</span> 無限 MPF 配置報告</li>
+                        <li class="flex items-center gap-3"><span class="text-green-500 text-lg">✓</span> 競爭情報即時查詢</li>
+                        <li class="flex items-center gap-3"><span class="text-green-500 text-lg">✓</span> 派息基金配置建議</li>
+                        <li class="flex items-center gap-3"><span class="text-green-500 text-lg">✓</span> PDF 報告一鍵生成</li>
+                        <li class="flex items-center gap-3"><span class="text-green-500 text-lg">✓</span> Telegram 即時對話</li>
+                        <li class="flex items-center gap-3"><span class="text-green-500 text-lg">✓</span> 每月數據更新</li>
+                    </ul>
+                    <a href="#" id="subscribe-btn" class="block w-full text-center px-8 py-3.5 bg-sky-500 hover:bg-sky-400 text-white font-semibold rounded-xl transition-colors text-lg">
+                        立即訂閱
+                    </a>
+                    <p class="text-center text-xs text-gray-400 mt-3">7 天免費試用 · 不滿意全額退款</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ FAQ ═══ -->
+    <section class="py-16 md:py-20">
+        <div class="max-w-3xl mx-auto px-6">
+            <h2 class="text-3xl font-bold text-center mb-12">常見問題</h2>
+            <div class="space-y-4">
+                <details class="bg-gray-50 rounded-xl p-5 group">
+                    <summary class="font-semibold cursor-pointer flex items-center justify-between">
+                        需要安裝什麼軟件嗎？
+                        <span class="text-gray-400 group-open:rotate-45 transition-transform text-xl">+</span>
+                    </summary>
+                    <p class="text-gray-600 mt-3">不需要。只要有 Telegram 就可以，手機和電腦都支持。</p>
+                </details>
+                <details class="bg-gray-50 rounded-xl p-5 group">
+                    <summary class="font-semibold cursor-pointer flex items-center justify-between">
+                        數據多久更新一次？
+                        <span class="text-gray-400 group-open:rotate-45 transition-transform text-xl">+</span>
+                    </summary>
+                    <p class="text-gray-600 mt-3">基金數據每月更新，競爭情報即時查詢最新公開數據。</p>
+                </details>
+                <details class="bg-gray-50 rounded-xl p-5 group">
+                    <summary class="font-semibold cursor-pointer flex items-center justify-between">
+                        客戶資料安全嗎？
+                        <span class="text-gray-400 group-open:rotate-45 transition-transform text-xl">+</span>
+                    </summary>
+                    <p class="text-gray-600 mt-3">絕對安全。我們不儲存任何客戶個人資料（PII），只處理基金配置偏好。每個顧問的數據完全隔離。</p>
+                </details>
+                <details class="bg-gray-50 rounded-xl p-5 group">
+                    <summary class="font-semibold cursor-pointer flex items-center justify-between">
+                        可以隨時取消嗎？
+                        <span class="text-gray-400 group-open:rotate-45 transition-transform text-xl">+</span>
+                    </summary>
+                    <p class="text-gray-600 mt-3">可以，隨時取消，下個月不再收費。沒有綁定期。</p>
+                </details>
+                <details class="bg-gray-50 rounded-xl p-5 group">
+                    <summary class="font-semibold cursor-pointer flex items-center justify-between">
+                        只限中銀保誠顧問使用嗎？
+                        <span class="text-gray-400 group-open:rotate-45 transition-transform text-xl">+</span>
+                    </summary>
+                    <p class="text-gray-600 mt-3">目前是。我們的知識庫和數據專門針對中銀保誠產品線優化，確保準確度和實用性。</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ CTA ═══ -->
+    <section class="gradient-bg text-white py-16">
+        <div class="max-w-3xl mx-auto px-6 text-center">
+            <h2 class="text-3xl font-bold mb-4">準備好提升你的專業效率？</h2>
+            <p class="text-sky-200 text-lg mb-8">加入 PocketAgent，讓 AI 成為你的競爭優勢。</p>
+            <a href="#pricing" class="inline-flex items-center justify-center px-8 py-3.5 bg-white text-sky-800 hover:bg-sky-50 font-semibold rounded-xl transition-colors text-lg">
+                開始 7 天免費試用 →
+            </a>
+        </div>
+    </section>
+
+    <!-- ═══ Footer ═══ -->
+    <footer class="bg-gray-900 text-gray-400 py-8">
+        <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-2">
+                <span class="text-xl">🧠</span>
+                <span class="text-white font-semibold">PocketAgent</span>
+            </div>
+            <p class="text-sm">© 2026 PocketAgent. All rights reserved.</p>
+            <div class="flex gap-4 text-sm">
+                <a href="mailto:support@pocketagent.ai" class="hover:text-white transition-colors">聯繫我們</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
